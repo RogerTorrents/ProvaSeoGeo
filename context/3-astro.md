@@ -8,7 +8,7 @@ La web és a `web/`. Aquestes són les normes per programar-hi. Documentació of
 2. **Els components són els mateixos per a tots.** Si una peça només serveix per a una pàgina, el seu nom ho diu: `ExemplesSeoGeo`.
 3. **Un component per a cada peça** de `components.md`.
 4. **Els estils surten de `tokens.css`.**
-5. **Poc JavaScript.** Només per als passos de «Com treballem» i l'avís del formulari.
+5. **Poc JavaScript.** Només per als passos de «Com treballem», els botons que porten a un apartat i l'avís del formulari.
 
 ```
 web/

@@ -18,8 +18,8 @@ const { llista } = Astro.props;
 
   <div class="llista">
     {
-      llista.map(({ pregunta, resposta }, i) => (
-        <details open={i === 0}>
+      llista.map(({ pregunta, resposta }) => (
+        <details>
           <summary class="h4">
             {pregunta}
             <Icona nom="mes" />

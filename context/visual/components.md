@@ -23,7 +23,7 @@ Els colors, les lletres i els espais són a `fonaments.md`.
 | **Què inclou** | Caixes grises amb icona, títol i text, tres per fila. L'última és groga i porta un botó |
 | **Com treballem** | Passos en fila. En triar-ne un, s'obre el detall a sota |
 | **Cas d'èxit** | Foto a l'esquerra. A la dreta, caixa grisa amb el text i franja negra amb tres xifres |
-| **Preguntes** | Llista de preguntes que s'obren i es tanquen. La primera ja està oberta |
+| **Preguntes** | Llista de preguntes que s'obren i es tanquen. D'entrada, totes tancades |
 | **Contacte** | Fons groc, text a l'esquerra i formulari a la dreta |
 | **Comparador** (extra) | Taula senzilla: el criteri i les dues opcions |
 | **Text i imatge** (extra) | Pendent de dissenyar. Es farà amb la skill `nou-component` quan calgui |

@@ -71,6 +71,10 @@ textarea {
   outline-offset: 3px;
 }
 
+section:focus {
+  outline: none;
+}
+
 /* Lletra */
 .h1,
 .h2,

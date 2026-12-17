@@ -57,6 +57,21 @@ const dadesEstructurades = {
   </body>
 </html>
 
+<script>
+  // Els botons que porten a un apartat mouen la pàgina sense canviar l'adreça.
+  for (const enllac of document.querySelectorAll<HTMLAnchorElement>('main a[href^="#"], header a[href^="#"]')) {
+    enllac.addEventListener('click', (event) => {
+      const apartat = document.querySelector<HTMLElement>(enllac.hash);
+      if (!apartat) return;
+
+      event.preventDefault();
+      apartat.scrollIntoView();
+      apartat.tabIndex = -1; // Amb el teclat, es continua des de l'apartat
+      apartat.focus({ preventScroll: true });
+    });
+  }
+</script>
+
 <style>
   .salta {
     position: absolute;
