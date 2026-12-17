@@ -43,8 +43,11 @@ Geist, en tres variants: Regular (400) per a tot, SemiBold (600) per a les negre
 | Variable | Valor | Per a què |
 |---|---|---|
 | `--space-module` | 8 px | Entre mòduls d'una quadrícula |
+| `--space-text` | 12 px | Entre un títol i el seu text |
+| `--space-inner` | 16 px | Entre elements d'una mateixa peça |
 | `--space-column` | 24 px | Entre columnes |
 | `--space-card` | 32 px, 24 al mòbil | Marge interior d'una caixa |
+| `--space-head` | de 32 a 48 px | Entre el títol d'un apartat i els mòduls |
 | `--space-section` | de 68 a 104 px | Entre apartats |
 | `--gutter` | de 24 a 64 px | Marge lateral de la pàgina |
 
@@ -61,7 +64,7 @@ La portada va a part: text a l'esquerra (828 px) i visual a la dreta (460 px).
 
 ## Mòbil i tauleta
 
-- **Fins a 1100 px:** la portada passa a una columna, els mòduls van de dos en dos, els passos s'apilen i el menú es plega.
+- **Fins a 1100 px:** la portada passa a una columna, els mòduls van de dos en dos, els passos s'apilen i el menú s'amaga.
 - **Fins a 760 px:** tot en una columna i els botons a tota l'amplada.
 
 ## Detalls

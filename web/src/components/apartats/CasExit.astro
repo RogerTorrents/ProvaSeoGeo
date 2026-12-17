@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import ApartatMosaic from '@/components/estructura/ApartatMosaic.astro';
+
+interface Props {
+  client: string;
+  titular: string;
+  xifres: { dada: string; text: string }[];
+  foto: ImageMetadata;
+  alt: string;
+}
+
+const { client, titular, xifres, foto, alt } = Astro.props;
+---
+
+<ApartatMosaic
+  id="cas-exit"
+  titol="Cas d’èxit"
+  text="Som partner certificat de Meta, Microsoft Advertising, Diginius i LinkAffinity."
+>
+  <article class="cas">
+    <Image
+      class="foto"
+      src={foto}
+      alt={alt}
+      layout="constrained"
+      width={800}
+      sizes="(min-width: 760px) 420px, 100vw"
+    />
+    <div class="fitxa">
+      <div class="text">
+        <p class="secundari">{client}</p>
+        <h3 class="titular h4" set:html={titular} />
+      </div>
+      <dl class="xifres">
+        {
+          xifres.map(({ dada, text }) => (
+            <div>
+              <dt class="etiqueta">{text}</dt>
+              <dd class="h3">{dada}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </article>
+</ApartatMosaic>
+
+<style>
+  .cas {
+    display: grid;
+    grid-template-columns: 420fr 884fr;
+    gap: var(--space-module);
+  }
+
+  .foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fitxa {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--bg-subtle);
+  }
+
+  .text {
+    padding: var(--space-card);
+  }
+
+  .titular {
+    max-width: 560px;
+    margin-top: var(--space-module);
+  }
+
+  .xifres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-column);
+    padding: var(--space-column) var(--space-card);
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+
+  /* La xifra es veu a dalt, però es llegeix després del que mesura. */
+  .xifres div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-module);
+  }
+
+  dt {
+    color: var(--text-inverse-secondary);
+  }
+
+  @media (max-width: 760px) {
+    .cas {
+      grid-template-columns: 1fr;
+    }
+
+    .foto {
+      max-height: 220px;
+    }
+
+    .xifres {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-block: var(--space-module);
+    }
+
+    .xifres div {
+      flex-direction: row-reverse;
+      align-items: center;
+      padding-block: var(--space-text);
+    }
+
+    .xifres div + div {
+      border-top: 1px solid var(--border-inverse);
+    }
+
+    dt {
+      margin-left: auto;
+    }
+  }
+</style>

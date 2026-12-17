@@ -1,0 +1,22 @@
+---
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<a class="enllac etiqueta" href={url}><slot /></a>
+
+<style>
+  .enllac {
+    padding-block: var(--space-module);
+    border-bottom: 1px solid;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .enllac:hover {
+    border-bottom-color: transparent;
+  }
+</style>

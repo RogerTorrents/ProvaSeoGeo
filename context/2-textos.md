@@ -16,7 +16,6 @@ Són iguals a totes les pàgines.
 | Botó principal | Parlem del teu projecte |
 | Enllaç de la portada | Què inclou el servei |
 | Botó de les preguntes | Demana més informació |
-| Enllaç del cas d'èxit | Llegeix el cas |
 | Botó del formulari | Enviar |
 
 ## Dades de VILAX

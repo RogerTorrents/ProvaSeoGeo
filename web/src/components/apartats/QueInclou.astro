@@ -1,0 +1,90 @@
+---
+import type { ComponentProps } from 'astro/types';
+import ApartatMosaic from '@/components/estructura/ApartatMosaic.astro';
+import Boto from '@/components/peces/Boto.astro';
+import Icona from '@/components/peces/Icona.astro';
+
+interface Props {
+  caixes: { icona: ComponentProps<typeof Icona>['nom']; titol: string; text: string }[];
+  blocGroc: string;
+}
+
+const { caixes, blocGroc } = Astro.props;
+
+// El bloc groc omple les columnes que queden lliures a l'última fila.
+const columnesLliures = (columnes: number) => columnes - (caixes.length % columnes);
+const amplada = `--escriptori: ${columnesLliures(3)}; --tauleta: ${columnesLliures(2)}`;
+---
+
+<ApartatMosaic id="que-inclou" titol="Què inclou el servei">
+  <ul>
+    {
+      caixes.map(({ icona, titol, text }) => (
+        <li class="caixa">
+          <span class="icona">
+            <Icona nom={icona} />
+          </span>
+          <h3 class="h3">{titol}</h3>
+          <p class="secundari">{text}</p>
+        </li>
+      ))
+    }
+    <li class="caixa groga" style={amplada}>
+      <p class="h3">{blocGroc}</p>
+      <Boto url="#contacte" negre>Parlem del teu projecte</Boto>
+    </li>
+  </ul>
+</ApartatMosaic>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-module);
+  }
+
+  .caixa {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-text);
+    padding: var(--space-card);
+    background: var(--bg-subtle);
+  }
+
+  .icona {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--space-module);
+    background: var(--bg-base);
+  }
+
+  .groga {
+    grid-column: span var(--escriptori);
+    justify-content: space-between;
+    gap: var(--space-column);
+    background: var(--action-bg);
+  }
+
+  @media (max-width: 1100px) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .groga {
+      grid-column: span var(--tauleta);
+    }
+  }
+
+  @media (max-width: 760px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+
+    .groga {
+      grid-column: auto;
+    }
+  }
+</style>

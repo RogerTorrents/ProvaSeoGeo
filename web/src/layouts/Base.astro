@@ -1,0 +1,73 @@
+---
+import { Font } from 'astro:assets';
+import Capcalera from '@/components/estructura/Capcalera.astro';
+import Peu from '@/components/estructura/Peu.astro';
+import '@/styles/global.css';
+
+interface Props {
+  titol: string;
+  descripcio: string;
+  servei?: string; // Nom del servei, per a les dades estructurades
+}
+
+const { titol, descripcio, servei } = Astro.props;
+
+// Ajuda cercadors i assistents d'IA a entendre qui ofereix el servei (schema.org).
+const dadesEstructurades = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: servei,
+  description: descripcio,
+  provider: {
+    '@type': 'Organization',
+    name: 'VILAX',
+    email: 'vilax@vilax.es',
+    telephone: '+34 936 335 784',
+    address: 'C/ Sant Climent 34, 08840 Viladecans (Barcelona)',
+  },
+};
+---
+
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{titol}</title>
+    <meta name="description" content={descripcio} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <Font cssVariable="--font-geist" preload={[{ style: 'normal' }]} />
+
+    {
+      servei && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(dadesEstructurades)}
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="salta" href="#contingut">Ves al contingut</a>
+    <Capcalera />
+    <main id="contingut"><slot /></main>
+    <Peu />
+  </body>
+</html>
+
+<style>
+  .salta {
+    position: absolute;
+    left: -999px;
+    z-index: 2;
+    padding: var(--space-inner);
+    background: var(--bg-base);
+  }
+
+  .salta:focus {
+    top: var(--space-inner);
+    left: var(--space-inner);
+  }
+</style>

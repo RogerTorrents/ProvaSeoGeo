@@ -1,0 +1,140 @@
+---
+import ApartatColumna from '@/components/estructura/ApartatColumna.astro';
+import Boto from '@/components/peces/Boto.astro';
+import Camp from '@/components/peces/Camp.astro';
+
+interface Props {
+  servei: string;
+  text: string;
+  pregunta: string;
+}
+
+const { servei, text, pregunta } = Astro.props;
+---
+
+<ApartatColumna id="contacte" titol="Parlem del teu projecte" text={text} groc>
+  <address slot="peu">
+    <a href="mailto:vilax@vilax.es">vilax@vilax.es</a>
+    <a href="tel:+34936335784">+34 936 335 784</a>
+    <span>C/ Sant Climent 34, Viladecans</span>
+  </address>
+
+  <form method="post">
+    <input type="hidden" name="servei" value={servei} />
+    <Camp etiqueta="Nom" name="nom" autocomplete="name" placeholder="Nom i cognoms" required />
+    <Camp
+      etiqueta="Empresa"
+      name="empresa"
+      autocomplete="organization"
+      placeholder="Nom de l’empresa"
+    />
+    <Camp
+      etiqueta="Correu electrònic"
+      type="email"
+      name="correu"
+      autocomplete="email"
+      placeholder="nom@empresa.cat"
+      required
+    />
+    <Camp
+      etiqueta="Web"
+      type="url"
+      name="web"
+      autocomplete="url"
+      placeholder="https://www.empresa.cat"
+    />
+    <Camp
+      llarg
+      etiqueta={pregunta}
+      name="objectiu"
+      rows={3}
+      placeholder="Explica’ns-ho en un parell de línies"
+    />
+
+    <div class="enviament">
+      <label class="privadesa">
+        <input type="checkbox" name="privadesa" required />
+        He llegit i accepto la política de privadesa
+      </label>
+      <Boto negre>Enviar</Boto>
+    </div>
+
+    <p class="avis" role="status" hidden>
+      El formulari encara no està connectat i no s’ha enviat res. Escriu-nos a vilax@vilax.es.
+    </p>
+  </form>
+</ApartatColumna>
+
+<script>
+  // Provisional, mentre no s'ha decidit on s'envien les dades.
+  // Quan se sàpiga: posa l'adreça a l'action del formulari i treu l'avís i aquest script.
+  const formulari = document.querySelector('form')!;
+
+  formulari.addEventListener('submit', (event) => {
+    event.preventDefault();
+    formulari.querySelector<HTMLElement>('.avis')!.hidden = false;
+  });
+</script>
+
+<style>
+  address {
+    display: grid;
+    gap: var(--space-module);
+    justify-items: start;
+    font-style: normal;
+  }
+
+  address a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-column);
+  }
+
+  .enviament,
+  .avis {
+    grid-column: 1 / -1;
+  }
+
+  .enviament {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-column);
+  }
+
+  .privadesa {
+    display: flex;
+    align-items: center;
+    gap: var(--space-text);
+  }
+
+  .privadesa input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--bg-inverse);
+  }
+
+  .avis {
+    padding: var(--space-inner);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-base);
+  }
+
+  @media (max-width: 760px) {
+    form {
+      grid-template-columns: 1fr;
+    }
+
+    .enviament {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import ApartatColumna from '@/components/estructura/ApartatColumna.astro';
+import Icona from '@/components/peces/Icona.astro';
+
+interface Props {
+  titol: string;
+  text: string;
+  llista: string[];
+}
+
+const { titol, text, llista } = Astro.props;
+---
+
+<ApartatColumna id="senyals" titol={titol} text={text}>
+  <ul class="h4">
+    {
+      llista.map((senyal) => (
+        <li>
+          <Icona nom="marca" />
+          {senyal}
+        </li>
+      ))
+    }
+  </ul>
+</ApartatColumna>
+
+<style>
+  ul {
+    border-top: 1px solid var(--border-strong);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-column);
+    padding-block: var(--space-column);
+    border-bottom: 1px solid var(--border-base);
+  }
+</style>

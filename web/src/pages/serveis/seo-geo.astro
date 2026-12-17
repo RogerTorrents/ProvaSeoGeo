@@ -1,0 +1,201 @@
+---
+import CasExit from '@/components/apartats/CasExit.astro';
+import Comparador from '@/components/apartats/Comparador.astro';
+import ComTreballem from '@/components/apartats/ComTreballem.astro';
+import Contacte from '@/components/apartats/Contacte.astro';
+import Portada from '@/components/apartats/Portada.astro';
+import Preguntes from '@/components/apartats/Preguntes.astro';
+import QueInclou from '@/components/apartats/QueInclou.astro';
+import Senyals from '@/components/apartats/Senyals.astro';
+import ExemplesSeoGeo from '@/components/peces/ExemplesSeoGeo.astro';
+import Base from '@/layouts/Base.astro';
+import fotoEas from '@/assets/casos/escola-pilots-eas-barcelona.jpg';
+---
+
+<Base
+  servei="SEO i GEO"
+  titol="Agència SEO i GEO | VILAX"
+  descripcio="Agència SEO i GEO. Optimitzem la teva web i els teus continguts per aconseguir visibilitat orgànica als cercadors i als assistents d’IA."
+>
+  <Portada
+    area="Performance marketing"
+    titol="Agència SEO i GEO per guanyar visibilitat a internet i a la IA"
+    subtitol="A VILAX optimitzem la teva web i els teus continguts per atraure <strong>trànsit amb intenció</strong>: persones que ja busquen el que ofereixes."
+    text="T’oferim auditoria, estratègia de continguts, SEO tècnic, SEO local i seguiment de la teva presència a la IA, tot dins d’un sol full de ruta."
+  >
+    <ExemplesSeoGeo />
+  </Portada>
+
+  <Senyals
+    titol="Senyals que necessites SEO i GEO"
+    text="Si et reconeixes en alguna d’aquestes situacions, aquest servei és per a tu."
+    llista={[
+      'Els competidors surten abans que tu als cercadors',
+      'Els assistents d’IA recomanen altres empreses del teu sector',
+      'Publiques contingut, però no saps si et porta clients',
+      'Depens dels anuncis per aconseguir contactes',
+    ]}
+  />
+
+  <QueInclou
+    blocGroc="No saps per on començar? T’ajudem a decidir-ho"
+    caixes={[
+      {
+        icona: 'lupa',
+        titol: 'Auditoria SEO i GEO',
+        text: 'Revisem errors tècnics, contingut i què responen els assistents d’IA sobre el teu sector.',
+      },
+      {
+        icona: 'document',
+        titol: 'Estratègia de continguts',
+        text: 'Ordenem les cerques i preguntes dels teus clients i decidim quina pàgina respon cadascuna.',
+      },
+      {
+        icona: 'codi',
+        titol: 'SEO tècnic',
+        text: 'Millorem rastreig, velocitat, estructura i marcatge de dades.',
+      },
+      {
+        icona: 'conversa',
+        titol: 'Visibilitat a la IA',
+        text: 'Escrivim respostes clares i verificables perquè els assistents et recomanin.',
+      },
+      {
+        icona: 'ubicacio',
+        titol: 'SEO local',
+        text: 'Optimitzem la fitxa de Google i les pàgines de zona per captar cerques properes.',
+      },
+    ]}
+  />
+
+  <Comparador
+    titol="SEO i GEO, en què es diferencien"
+    text="Comparteixen base tècnica i contingut. Canvia <strong>on apareixes</strong> i <strong>com es mesura</strong>."
+    opcions={['SEO', 'GEO']}
+    files={[
+      {
+        criteri: 'On apareixes',
+        valors: [
+          'Resultats de Google i Bing, mapes i fitxa local',
+          'Respostes de ChatGPT, Gemini o Perplexity',
+        ],
+      },
+      {
+        criteri: 'Què treballem',
+        valors: [
+          'Arquitectura, velocitat, contingut i enllaços',
+          'Contingut fàcil de citar, dades estructurades i coherència de marca',
+        ],
+      },
+      {
+        criteri: 'Com es mesura',
+        valors: [
+          'Posicions, trànsit i contactes',
+          'Mencions, cites i visites des d’assistents',
+        ],
+      },
+    ]}
+  />
+
+  <ComTreballem
+    text="Quatre passos, sempre en el mateix ordre. Tria’n un per veure què hi fem."
+    passos={[
+      {
+        nom: 'Diagnòstic',
+        resum: 'Mirem on ets, on són els competidors i què frena la web.',
+        titol: 'Per què no et troben',
+        text: 'Abans de tocar res, mirem <strong>com apareixes avui</strong> als cercadors i què responen els assistents d’IA quan algú pregunta pel teu sector.',
+        punts: [
+          'Estat tècnic i indexació de la web',
+          'Cerques i preguntes dels teus clients',
+          'Comparació amb els teus competidors',
+        ],
+        resultat: 'Informe amb els problemes ordenats per prioritat',
+      },
+      {
+        nom: 'Full de ruta',
+        resum: 'Ordenem les accions segons impacte i esforç.',
+        titol: 'Què va primer',
+        text: 'No tot té el mateix pes. Ordenem les accions <strong>pel que poden aportar</strong> i per l’esforç que demanen, i ho acordem amb tu.',
+        punts: [
+          'Millores ràpides per començar',
+          'Pàgines i continguts que cal crear',
+          'Objectius i manera de mesurar-los',
+        ],
+        resultat: 'Pla d’accions amb ordre i objectius',
+      },
+      {
+        nom: 'Execució',
+        resum: 'Fem els canvis tècnics i publiquem el contingut.',
+        titol: 'Del pla a la web',
+        text: 'Corregim la part tècnica, <strong>reescrivim les pàgines clau</strong> i preparem el contingut perquè els cercadors i la IA l’entenguin.',
+        punts: [
+          'Velocitat, estructura i dades estructurades',
+          'Pàgines de servei i continguts',
+          'Fitxa de Google i presència en altres webs',
+        ],
+        resultat: 'Canvis publicats i revisats',
+      },
+      {
+        nom: 'Seguiment',
+        resum: 'Mesurem contactes i visibilitat, i ajustem el pla.',
+        titol: 'Què ha canviat',
+        text: 'Comparem els resultats amb el punt de partida, t’expliquem <strong>què ha funcionat</strong> i decidim els passos següents.',
+        punts: [
+          'Posicions i trànsit dels cercadors',
+          'Mencions i recomanacions de la IA',
+          'Contactes que arriben des de la web',
+        ],
+        resultat: 'Informe de resultats i passos següents',
+      },
+    ]}
+  />
+
+  <CasExit
+    client="EAS Barcelona, escola de pilots"
+    titular="Com EAS Barcelona va revitalitzar la seva estratègia digital amb un <strong>85% més de leads</strong> i un 44% de creixement a l’abast"
+    foto={fotoEas}
+    alt="Pilot d’esquena davant d’una avioneta d’EAS Barcelona"
+    xifres={[
+      { dada: '+85%', text: 'Leads, amb campanyes' },
+      { dada: '+44%', text: 'Abast, amb campanyes' },
+      { dada: '+10%', text: 'Autoritat del domini, amb SEO' },
+    ]}
+  />
+
+  <Preguntes
+    llista={[
+      {
+        pregunta: 'Què necessiteu per començar?',
+        resposta:
+          'Accés a la web, a Google Search Console i a l’eina d’analítica. També una conversa per entendre què vens, a qui i quins clients vols atraure.',
+      },
+      {
+        pregunta: 'He de triar entre SEO i GEO?',
+        resposta:
+          'No. Una web clara, ràpida i amb bon contingut serveix per a tots dos. Al diagnòstic decidim on posar més esforç.',
+      },
+      {
+        pregunta: 'Quant triga a donar resultats?',
+        resposta:
+          'Depèn de l’estat de la web, del sector i de la competència. El SEO és una feina de mesos, i al diagnòstic acordem què revisarem a cada etapa.',
+      },
+      {
+        pregunta: 'Com sabré si la IA recomana la meva empresa?',
+        resposta:
+          'Fem periòdicament les preguntes clau del teu sector als principals assistents i anotem si hi surts i com et descriuen.',
+      },
+      {
+        pregunta: 'Podeu garantir la primera posició?',
+        resposta:
+          'No, i cap agència ho pot fer. El que sí que tindràs és un pla clar i dades per valorar si funciona.',
+      },
+    ]}
+  />
+
+  <Contacte
+    servei="SEO i GEO"
+    text="Explica’ns com vols aparèixer als cercadors i a la IA, o escriu-nos directament."
+    pregunta="Què vols aconseguir amb el SEO i el GEO?"
+  />
+</Base>

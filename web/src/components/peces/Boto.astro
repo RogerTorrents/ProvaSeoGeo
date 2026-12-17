@@ -1,0 +1,51 @@
+---
+interface Props {
+  url?: string; // Sense adreça, és el botó d'enviar d'un formulari
+  negre?: boolean; // Només sobre fons groc
+}
+
+const { url, negre = false } = Astro.props;
+const Etiqueta = url ? 'a' : 'button';
+---
+
+<Etiqueta class:list={['boto etiqueta', { negre }]} href={url}><slot /></Etiqueta>
+
+<style>
+  .boto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: var(--space-inner) var(--space-card);
+    border: 0;
+    background: var(--action-bg);
+    color: var(--action-text);
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .boto:hover {
+    background: var(--action-bg-hover);
+  }
+
+  .negre {
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+
+  .negre:hover {
+    background: var(--bg-inverse-hover);
+  }
+
+  .boto:focus-visible {
+    outline-color: var(--text-primary);
+  }
+
+  @media (max-width: 760px) {
+    .boto {
+      width: 100%;
+    }
+  }
+</style>

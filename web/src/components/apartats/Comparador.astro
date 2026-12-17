@@ -1,0 +1,104 @@
+---
+import ApartatColumna from '@/components/estructura/ApartatColumna.astro';
+
+interface Props {
+  titol: string;
+  text: string;
+  opcions: [string, string];
+  files: { criteri: string; valors: [string, string] }[];
+}
+
+const { titol, text, opcions, files } = Astro.props;
+---
+
+<ApartatColumna id="comparador" titol={titol} text={text}>
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        {opcions.map((opcio) => <th class="h3" scope="col">{opcio}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        files.map(({ criteri, valors }) => (
+          <tr>
+            <th scope="row">{criteri}</th>
+            {valors.map((valor, i) => (
+              <td data-opcio={opcions[i]}>{valor}</td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</ApartatColumna>
+
+<style>
+  table {
+    width: 100%;
+    border-top: 1px solid var(--border-strong);
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: var(--space-column) var(--space-column) var(--space-column) 0;
+    border-bottom: 1px solid var(--border-base);
+    font-weight: inherit;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tbody th {
+    color: var(--text-secondary);
+  }
+
+  /* Al mòbil, cada criteri mostra les dues opcions una sota l'altra. */
+  @media (max-width: 760px) {
+    table {
+      border: 0;
+    }
+
+    table,
+    tbody,
+    tr,
+    th {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      padding-block: var(--space-inner) var(--space-column);
+      border-top: 1px solid var(--border-strong);
+    }
+
+    th,
+    td {
+      padding: 0;
+      border: 0;
+    }
+
+    tbody th {
+      color: var(--text-primary);
+      font-size: var(--fs-h4);
+    }
+
+    td {
+      display: grid;
+      grid-template-columns: fit-content(40%) 1fr;
+      gap: var(--space-inner);
+      margin-top: var(--space-text);
+    }
+
+    td::before {
+      min-width: 40px; /* Els valors queden alineats encara que el nom sigui curt */
+      color: var(--text-secondary);
+      content: attr(data-opcio);
+    }
+  }
+</style>

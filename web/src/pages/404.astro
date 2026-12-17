@@ -1,0 +1,24 @@
+---
+import Boto from '@/components/peces/Boto.astro';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base
+  titol="Pàgina no trobada | VILAX"
+  descripcio="Aquesta pàgina no existeix o ha canviat d’adreça."
+>
+  <section class="contenidor">
+    <h1 class="h1">Pàgina no trobada</h1>
+    <p class="h4">Aquesta pàgina no existeix o ha canviat d’adreça.</p>
+    <Boto url="/">Torna a l’inici</Boto>
+  </section>
+</Base>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--space-card);
+    justify-items: start;
+    padding-block: var(--space-section);
+  }
+</style>

@@ -90,7 +90,6 @@ Cada pas té els mateixos camps:
 | Titular | Què es va aconseguir | 130 caràcters |
 | Xifres | Dada, què mesura i amb quina feina | 3 |
 | Foto | Del projecte o del client | |
-| Enllaç | A la pàgina del cas | |
 
 ## 6. Preguntes freqüents
 

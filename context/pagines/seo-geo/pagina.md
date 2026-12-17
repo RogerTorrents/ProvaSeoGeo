@@ -15,7 +15,7 @@ Textos aprovats el 17 de desembre de 2026.
 ## 1. Portada (sempre hi és)
 
 - Títol: Agència SEO i GEO per guanyar visibilitat a internet i a la IA
-- Subtítol: A VILAX optimitzem la teva web i els teus continguts per aconseguir una **visibilitat orgànica** que atrau **trànsit amb intenció**: persones que ja busquen el que ofereixes.
+- Subtítol: A VILAX optimitzem la teva web i els teus continguts per atraure **trànsit amb intenció**: persones que ja busquen el que ofereixes.
 - Text secundari: T’oferim auditoria, estratègia de continguts, SEO tècnic, SEO local i seguiment de la teva presència a la IA, tot dins d’un sol full de ruta.
 - Visual: dos exemples apilats amb la mateixa necessitat, algú que vol reformar la cuina. Les empreses i webs són inventades.
   - **SEO, «Resultats del cercador».** Cerca: «reformes de cuina a prop». Resultat 1: «La teva empresa, latevaempresa.cat, Preus publicats i projectes reals.» Resultat 2: «Competidor A».
@@ -108,9 +108,9 @@ Textos aprovats el 17 de desembre de 2026.
   1. +85% | Leads, amb campanyes
   2. +44% | Abast, amb campanyes
   3. +10% | Autoritat del domini, amb SEO
-- Foto: imatges/eas-barcelona.jpg
+- Foto: `web/src/assets/casos/escola-pilots-eas-barcelona.jpg`
 - Text alternatiu de la foto: Pilot d’esquena davant d’una avioneta d’EAS Barcelona
-- Enllaç al cas: https://www.vilax.es/ca/casos/com-eas-barcelona-va-revitalitzar-la-seva-estrategia-digital-amb-un-85-mes-de-leads-i-un-44-de-creixement-a-labast/
+- D'on surten les dades (no es mostra a la pàgina): https://www.vilax.es/ca/casos/com-eas-barcelona-va-revitalitzar-la-seva-estrategia-digital-amb-un-85-mes-de-leads-i-un-44-de-creixement-a-labast/
 - Atenció: segons VILAX, els leads i l’abast vénen de les campanyes de pagament. Només l’autoritat del domini ve del SEO. Per això cada xifra diu d’on surt.
 
 ## 6. Preguntes freqüents

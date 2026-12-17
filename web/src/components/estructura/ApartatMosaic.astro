@@ -1,0 +1,39 @@
+---
+/* Composició en mosaic: el títol a dalt i els mòduls a sota, a tota l'amplada. */
+interface Props {
+  id: string;
+  titol: string;
+  text?: string;
+}
+
+const { id, titol, text } = Astro.props;
+---
+
+<section id={id} class="apartat contenidor" aria-labelledby={`${id}-titol`}>
+  <div class="capcalera">
+    <h2 class="h2" id={`${id}-titol`}>{titol}</h2>
+    {text && <p class="text-gran secundari" set:html={text} />}
+  </div>
+  <slot />
+</section>
+
+<style>
+  .apartat {
+    padding-top: var(--space-section);
+  }
+
+  .capcalera {
+    display: grid;
+    grid-template-columns: 868fr 420fr;
+    gap: var(--space-column);
+    align-items: end;
+    margin-bottom: var(--space-head);
+  }
+
+  @media (max-width: 760px) {
+    .capcalera {
+      grid-template-columns: 1fr;
+      gap: var(--space-text);
+    }
+  }
+</style>

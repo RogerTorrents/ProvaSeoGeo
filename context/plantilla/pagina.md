@@ -2,7 +2,7 @@
 
 <!--
 COM S'OMPLE
-1. Copia aquest fitxer a pagines/<nom-del-servei>/pagina.md.
+1. Copia aquest fitxer a context/pagines/<nom-del-servei>/pagina.md.
 2. A cada apartat, escriu "sí" o "no" a "Mostrar".
 3. Escriu els textos després dels dos punts. El límit de caràcters, orientatiu, és entre parèntesis.
 4. Si et falta alguna cosa, escriu [PENDENT]. Si és un text, la IA te'n proposarà un. Si és una dada, te la demanarà.
@@ -76,7 +76,6 @@ Copia aquest bloc per a cada pas, de 3 a 5:
   3.  |
 - Foto:
 - Text alternatiu de la foto:
-- Enllaç al cas:
 
 ## 6. Preguntes freqüents
 

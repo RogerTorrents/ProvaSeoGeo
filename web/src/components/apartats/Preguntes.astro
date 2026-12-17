@@ -1,0 +1,75 @@
+---
+import ApartatColumna from '@/components/estructura/ApartatColumna.astro';
+import Boto from '@/components/peces/Boto.astro';
+import Icona from '@/components/peces/Icona.astro';
+
+interface Props {
+  llista: { pregunta: string; resposta: string }[];
+}
+
+const { llista } = Astro.props;
+---
+
+<ApartatColumna id="preguntes" titol="Preguntes freqüents" peuAlFinal>
+  <div class="dubtes" slot="peu">
+    <p class="text-gran">Tens algun altre dubte?</p>
+    <Boto url="#contacte">Demana més informació</Boto>
+  </div>
+
+  <div class="llista">
+    {
+      llista.map(({ pregunta, resposta }, i) => (
+        <details open={i === 0}>
+          <summary class="h4">
+            {pregunta}
+            <Icona nom="mes" />
+          </summary>
+          <p set:html={resposta} />
+        </details>
+      ))
+    }
+  </div>
+</ApartatColumna>
+
+<style>
+  .dubtes {
+    display: grid;
+    gap: var(--space-column);
+    justify-items: start;
+  }
+
+  .llista {
+    border-top: 1px solid var(--border-strong);
+  }
+
+  details {
+    border-bottom: 1px solid var(--border-base);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-column);
+    padding-block: var(--space-column);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary :global(svg) {
+    transition: transform 0.2s;
+  }
+
+  [open] summary :global(svg) {
+    transform: rotate(45deg);
+  }
+
+  details p {
+    max-width: 68ch;
+    padding-bottom: var(--space-card);
+  }
+</style>

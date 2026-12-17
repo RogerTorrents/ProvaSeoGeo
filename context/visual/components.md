@@ -39,8 +39,8 @@ Els colors, les lletres i els espais són a `fonaments.md`.
 
 | Peça | Com és |
 |---|---|
-| **Capçalera** | Logo, menú, idiomes i botó de contacte. Queda fixa a dalt |
-| **Peu** | Fons negre, logo i enllaços legals |
+| **Capçalera** | Logo, menú, idiomes i botó de contacte. Queda fixa a dalt. El menú i els idiomes són només visuals i no surten al mòbil |
+| **Peu** | Fons negre, logo i textos legals, només visuals |
 
 ## Dues normes
 

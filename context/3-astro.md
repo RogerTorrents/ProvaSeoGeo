@@ -1,28 +1,34 @@
 # Com es programa amb Astro
 
-Normes bàsiques per quan es comenci la web. Documentació oficial: https://docs.astro.build.
+La web és a `web/`. Aquestes són les normes per programar-hi. Documentació oficial: https://docs.astro.build.
 
 ## Com s'organitza
 
-1. **Una sola plantilla per a tots els serveis.** Cada servei és un fitxer amb els seus textos.
-2. **Textos i disseny, separats.** Cap component porta escrit el text d'un servei concret.
+1. **Una pàgina `.astro` per servei.** Posa els components en ordre i els passa els textos.
+2. **Els components són els mateixos per a tots.** Si una peça només serveix per a una pàgina, el seu nom ho diu: `ExemplesSeoGeo`.
 3. **Un component per a cada peça** de `components.md`.
 4. **Els estils surten de `tokens.css`.**
-5. **Poc JavaScript.** Només per al menú del mòbil i els passos de «Com treballem».
+5. **Poc JavaScript.** Només per als passos de «Com treballem» i l'avís del formulari.
 
 ```
 web/
-├─ public/             favicon i robots.txt
+├─ public/             icona de la pestanya
 └─ src/
-   ├─ content/         els textos de cada servei
    ├─ assets/          imatges i logos
-   ├─ styles/          tokens.css i estils generals
-   ├─ components/      les peces
-   ├─ layouts/         capçalera, peu i dades de SEO
-   └─ pages/           la plantilla dels serveis
+   ├─ styles/          estils generals
+   ├─ components/
+   │  ├─ apartats/     Portada, Senyals, QueInclou…
+   │  ├─ estructura/   capçalera, peu i les composicions columna i mosaic
+   │  └─ peces/        botó, enllaç, icona, camp…
+   ├─ layouts/         l'HTML comú i el SEO
+   └─ pages/serveis/   una pàgina per servei
 ```
 
-La IA passa els textos de `pagines/<servei>/pagina.md` a `src/content/`. Si un text canvia, primer es canvia a `pagina.md`.
+`tokens.css` es queda a `context/visual/` i la web el llegeix des d'allà. Així només n'hi ha un.
+
+La IA passa els textos de `context/pagines/<servei>/pagina.md` a `src/pages/serveis/<servei>.astro`. Si un text canvia, es canvia als dos llocs.
+
+Els textos fixos, com «Com treballem», són dins del component. La negreta s'escriu amb `<strong>`.
 
 ## Responsive
 
@@ -46,17 +52,14 @@ La IA passa els textos de `pagines/<servei>/pagina.md` a `src/content/`. Si un t
 - Un sol títol principal (H1). Els apartats són H2 i el que hi ha a dins, H3.
 - Adreça curta i clara: `/serveis/seo-geo`.
 - Enllaços que diuen on porten. Mai «clica aquí».
-- Adreça oficial de la pàgina (`canonical`), per evitar duplicats.
-- Títol, descripció i imatge per quan es comparteix a xarxes (`Open Graph`).
-- Dades estructurades (`JSON-LD`) de VILAX, del servei i de la ruta. Només amb informació que es vegi a la pàgina.
+- Dades estructurades (`JSON-LD`) del servei i de VILAX. Només amb informació que es vegi a la pàgina.
 
 **A tota la web:**
 
 - Idioma indicat (`lang="ca"`) i versions enllaçades entre elles (`hreflang`) quan n'hi hagi més d'un.
-- Mapa de la web (`@astrojs/sitemap`) i `robots.txt`.
 - Pàgina d'error 404.
 
-**Per als assistents d'IA (GEO):** tot el text ha de ser a l'HTML, també el dels passos i les preguntes tancades. Cada resposta s'ha d'entendre sola.
+**Només si es publica**, perquè necessiten el domini final: adreça oficial de cada pàgina (`canonical`), mapa de la web, `robots.txt` i dades per compartir a xarxes (`Open Graph`).
 
 ## Velocitat
 
@@ -72,7 +75,7 @@ La IA passa els textos de `pagines/<servei>/pagina.md` a `src/content/`. Si un t
 
 ## Abans de donar-la per bona
 
-1. `npx astro check` i `npm run build` no donen errors.
+1. `npm run build` no dona errors.
 2. S'ha mirat al mòbil (390 px), a la tauleta (768 px) i a l'ordinador (1440 px).
 3. S'ha passat Lighthouse.
 4. S'ha passat la skill `revisar-pagina`.

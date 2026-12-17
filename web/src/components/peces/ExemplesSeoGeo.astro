@@ -1,0 +1,132 @@
+---
+/*
+ * Els dos exemples de la portada de SEO i GEO. Només els fa servir aquesta pàgina.
+ * Les empreses i les webs són inventades.
+ */
+import Icona from './Icona.astro';
+---
+
+<!-- Amb role="img", els lectors de pantalla llegeixen la descripció i no cada text. -->
+<div
+  class="exemple etiqueta"
+  role="img"
+  aria-label="Exemple de SEO: la teva empresa és el primer resultat d’una cerca"
+>
+  <div class="capcalera">
+    <span class="h3">SEO</span>
+    <span class="secundari">Resultats del cercador</span>
+  </div>
+  <div class="requadre">
+    <div class="fila"><Icona nom="lupa" />reformes de cuina a prop</div>
+    <div class="fila resultat">
+      <span class="numero client">1</span>
+      <div>
+        <p class="text-gran">La teva empresa</p>
+        <p class="secundari">latevaempresa.cat</p>
+        <p>Preus publicats i projectes reals.</p>
+      </div>
+    </div>
+    <div class="fila secundari"><span class="numero">2</span>Competidor A</div>
+  </div>
+</div>
+
+<div
+  class="exemple etiqueta"
+  role="img"
+  aria-label="Exemple de GEO: un assistent d’IA recomana la teva empresa"
+>
+  <div class="capcalera">
+    <span class="h3">GEO</span>
+    <span class="secundari">Resposta d’un assistent d’IA</span>
+  </div>
+  <div class="requadre">
+    <p class="pregunta"><span>Qui em pot reformar la cuina?</span></p>
+    <p class="resposta">
+      A la teva zona, <em>La teva empresa</em> fa reformes de cuina i publica els preus i els projectes
+      acabats.
+    </p>
+    <div class="fila fonts">
+      <span class="font"><span class="numero client">1</span>latevaempresa.cat</span>
+      <span class="font secundari"><span class="numero">2</span>guia-reformes.cat</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .exemple {
+    padding: var(--space-inner) var(--space-column) var(--space-column);
+    background: var(--bg-subtle);
+    letter-spacing: 0;
+  }
+
+  .capcalera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-inner);
+    margin-bottom: var(--space-text);
+    text-align: right;
+  }
+
+  .requadre {
+    background: var(--bg-base);
+  }
+
+  .fila {
+    display: flex;
+    align-items: center;
+    gap: var(--space-text);
+    padding: var(--space-text) var(--space-inner);
+  }
+
+  .fila:not(:first-child) {
+    border-top: 1px solid var(--border-base);
+  }
+
+  .resultat {
+    align-items: flex-start;
+    padding-block: var(--space-inner);
+  }
+
+  .pregunta {
+    padding: var(--space-text) var(--space-inner);
+    text-align: right;
+  }
+
+  .pregunta span {
+    display: inline-block;
+    padding: 4px var(--space-text);
+    background: var(--bg-subtle);
+  }
+
+  .resposta {
+    padding: var(--space-text) var(--space-inner) var(--space-inner);
+  }
+
+  .fonts {
+    flex-wrap: wrap;
+    gap: var(--space-module) var(--space-column);
+  }
+
+  .font {
+    display: flex;
+    align-items: center;
+    gap: var(--space-module);
+  }
+
+  .numero {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+  }
+
+  /* El quadrat negre marca l'empresa del client. */
+  .client {
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+</style>

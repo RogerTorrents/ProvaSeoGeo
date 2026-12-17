@@ -1,0 +1,90 @@
+---
+/* El menú i els idiomes són només visuals: no porten enlloc. */
+import { Image } from 'astro:assets';
+import logo from '@/assets/logos/logo-fosc.png';
+import Boto from '@/components/peces/Boto.astro';
+---
+
+<header class="capcalera">
+  <div class="contenidor fila">
+    <Image class="logo" src={logo} alt="VILAX" loading="eager" />
+
+    <ul class="menu etiqueta">
+      <li>Serveis</li>
+      <li>Projectes</li>
+      <li>About</li>
+      <li>Insights</li>
+    </ul>
+
+    <ul class="idiomes etiqueta">
+      <li>ES</li>
+      <li class="actual">CA</li>
+      <li>EN</li>
+    </ul>
+
+    <Boto url="#contacte">Contacte</Boto>
+  </div>
+</header>
+
+<style>
+  .capcalera {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 1px solid var(--border-base);
+    background: var(--bg-base);
+  }
+
+  .fila {
+    display: flex;
+    align-items: center;
+    gap: var(--space-inner);
+    min-height: 88px;
+  }
+
+  .logo {
+    width: auto;
+    height: 26px;
+  }
+
+  .menu,
+  .idiomes {
+    display: flex;
+  }
+
+  .menu {
+    gap: var(--space-card);
+    margin-inline: auto;
+    text-transform: uppercase;
+  }
+
+  .idiomes {
+    padding: 4px;
+    background: var(--bg-subtle);
+  }
+
+  .idiomes li {
+    padding: var(--space-module) var(--space-text);
+  }
+
+  .idiomes .actual {
+    background: var(--bg-base);
+  }
+
+  /* Al mòbil i a la tauleta només queden el logo i el botó. */
+  @media (max-width: 1100px) {
+    .fila {
+      justify-content: space-between;
+      min-height: 72px;
+    }
+
+    .menu,
+    .idiomes {
+      display: none;
+    }
+
+    .fila :global(.boto) {
+      width: auto;
+    }
+  }
+</style>

@@ -32,4 +32,4 @@ Són opcionals i no surten a totes les pàgines. A `pagina.md` s'indica si es mo
 
 ## Afegir un extra nou
 
-Es fa amb la skill `nou-component`. Un cop aprovat, s'ha d'afegir a aquest document i a `plantilla/pagina.md`.
+Es fa amb la skill `nou-component`. Un cop aprovat, s'ha d'afegir a aquest document i a `context/plantilla/pagina.md`.

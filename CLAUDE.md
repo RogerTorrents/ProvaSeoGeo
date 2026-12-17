@@ -2,6 +2,8 @@
 
 Projecte per crear pàgines de servei de VILAX, agència de màrqueting digital. Totes comparteixen estètica i estructura: només canvien el contingut i els apartats triats.
 
+La web és a `web/`, feta amb Astro. El context mana: si el codi i el context no coincideixen, avisa.
+
 ## Què llegir
 
 | Tasca | Llegeix |
@@ -17,9 +19,9 @@ Són guies de feina. Abans de començar una d'aquestes tasques, llegeix el seu f
 
 | Tasca | Skill |
 |---|---|
-| Crear o actualitzar una pàgina a partir d'un `pagina.md` | `skills/nova-pagina/SKILL.md` |
-| Afegir un apartat o una peça que no existeix | `skills/nou-component/SKILL.md` |
-| Comprovar una pàgina abans de donar-la per acabada | `skills/revisar-pagina/SKILL.md` |
+| Crear o actualitzar una pàgina a partir d'un `pagina.md` | `context/skills/nova-pagina/SKILL.md` |
+| Afegir un apartat o una peça que no existeix | `context/skills/nou-component/SKILL.md` |
+| Comprovar una pàgina abans de donar-la per acabada | `context/skills/revisar-pagina/SKILL.md` |
 
 ## Normes
 

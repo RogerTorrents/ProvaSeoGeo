@@ -1,0 +1,224 @@
+---
+import ApartatMosaic from '@/components/estructura/ApartatMosaic.astro';
+import Icona from '@/components/peces/Icona.astro';
+
+interface Props {
+  text: string;
+  passos: {
+    nom: string;
+    resum: string;
+    titol: string;
+    text: string;
+    punts: string[];
+    resultat: string;
+  }[];
+}
+
+const { text, passos } = Astro.props;
+---
+
+<ApartatMosaic id="com-treballem" titol="Com treballem" text={text}>
+  <div class="passos" style={`--passos: ${passos.length}`}>
+    {
+      passos.map((pas, i) => (
+        <>
+          <button
+            class="pas"
+            type="button"
+            aria-expanded={i === 0 ? 'true' : 'false'}
+            aria-controls={`pas-${i + 1}`}
+          >
+            <span class="nom h3">
+              {i + 1}. {pas.nom}
+              <Icona nom="mes" />
+            </span>
+            <span class="resum">{pas.resum}</span>
+          </button>
+
+          <div class="detall" id={`pas-${i + 1}`} hidden={i !== 0}>
+            <div class="explicacio">
+              <h3 class="h3">{pas.titol}</h3>
+              <p class="text-gran secundari" set:html={pas.text} />
+            </div>
+            <ul class="text-gran">
+              {pas.punts.map((punt) => (
+                <li>
+                  <Icona nom="marca" />
+                  {punt}
+                </li>
+              ))}
+            </ul>
+            <p class="resultat">
+              <span>Què en treus</span>
+              {pas.resultat}
+            </p>
+          </div>
+        </>
+      ))
+    }
+  </div>
+</ApartatMosaic>
+
+<script>
+  const botons = document.querySelectorAll<HTMLButtonElement>('.pas');
+
+  function tria(triat: HTMLButtonElement) {
+    for (const boto of botons) {
+      const obert = boto === triat;
+      boto.setAttribute('aria-expanded', String(obert));
+      document.getElementById(boto.getAttribute('aria-controls')!)!.hidden = !obert;
+    }
+  }
+
+  for (const boto of botons) {
+    boto.addEventListener('click', () => tria(boto));
+  }
+</script>
+
+<style>
+  /* Els passos van a la primera fila i el detall del pas triat, a la segona. */
+  .passos {
+    display: grid;
+    grid-template-columns: repeat(var(--passos), 1fr);
+    column-gap: var(--space-module);
+  }
+
+  .pas {
+    display: flex;
+    flex-direction: column;
+    grid-row: 1;
+    gap: var(--space-inner);
+    min-height: 176px;
+    margin-bottom: var(--space-module);
+    padding: var(--space-column) var(--space-card);
+    border: 1px solid var(--border-base);
+    background: var(--bg-base);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .pas:hover {
+    background: var(--bg-subtle);
+  }
+
+  .nom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-inner);
+    width: 100%;
+  }
+
+  .nom :global(svg) {
+    transition: transform 0.2s;
+  }
+
+  .resum {
+    color: var(--text-secondary);
+  }
+
+  .pas[aria-expanded='true'] {
+    margin-bottom: 0;
+    padding-top: calc(var(--space-column) - 5px); /* La línia de dalt és 5 px més gruixuda */
+    border-color: var(--bg-subtle);
+    border-top: 6px solid var(--bg-inverse);
+    background: var(--bg-subtle);
+  }
+
+  .pas[aria-expanded='true'] .resum {
+    color: var(--text-primary);
+  }
+
+  .pas[aria-expanded='true'] :global(svg) {
+    transform: rotate(45deg);
+  }
+
+  .detall {
+    display: grid;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-card) var(--space-column);
+    padding-top: var(--space-head);
+    background: var(--bg-subtle);
+  }
+
+  .detall[hidden] {
+    display: none;
+  }
+
+  .explicacio {
+    display: grid;
+    align-content: start;
+    gap: var(--space-inner);
+    max-width: 560px;
+    padding-left: var(--space-card);
+  }
+
+  ul {
+    padding-right: var(--space-card);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-inner);
+    padding-block: var(--space-inner);
+  }
+
+  li:first-child {
+    padding-top: 0;
+  }
+
+  li + li {
+    border-top: 1px solid var(--border-base);
+  }
+
+  .resultat {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    padding: var(--space-column) var(--space-card);
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+
+  .resultat span {
+    color: var(--text-inverse-secondary);
+  }
+
+  /* Al mòbil i a la tauleta, el detall s'obre sota el pas triat. */
+  @media (max-width: 1100px) {
+    .passos {
+      grid-template-columns: 1fr;
+    }
+
+    .pas,
+    .detall {
+      grid-row: auto;
+    }
+
+    .pas {
+      min-height: 0;
+    }
+
+    .detall {
+      margin-bottom: var(--space-module);
+      padding-top: var(--space-column);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .detall {
+      grid-template-columns: 1fr;
+      gap: var(--space-column);
+      padding-top: var(--space-module);
+    }
+
+    .explicacio,
+    ul {
+      padding-inline: var(--space-card);
+    }
+  }
+</style>

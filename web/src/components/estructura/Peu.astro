@@ -1,0 +1,49 @@
+---
+/* Els textos legals són només visuals: no porten enlloc. */
+import { Image } from 'astro:assets';
+import logo from '@/assets/logos/logo-clar.png';
+---
+
+<footer class="peu etiqueta">
+  <div class="contenidor fila">
+    <Image class="logo" src={logo} alt="VILAX" />
+    <ul>
+      <li>Avís legal</li>
+      <li>Política de privadesa</li>
+      <li>Política de cookies</li>
+    </ul>
+    <span>© VILAX</span>
+  </div>
+</footer>
+
+<style>
+  .peu {
+    padding-block: var(--space-head);
+    background: var(--bg-inverse);
+    color: var(--text-inverse-secondary);
+  }
+
+  .fila,
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-column);
+  }
+
+  .fila {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    width: auto;
+    height: 26px;
+  }
+
+  @media (max-width: 760px) {
+    .fila {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

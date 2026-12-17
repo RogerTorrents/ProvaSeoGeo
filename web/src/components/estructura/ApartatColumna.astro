@@ -1,0 +1,68 @@
+---
+/* Composició en columna: el títol a l'esquerra i el contingut a la dreta. */
+interface Props {
+  id: string;
+  titol: string;
+  text?: string;
+  groc?: boolean;
+  peuAlFinal?: boolean; // Al mòbil, el peu del títol passa a sota del contingut
+}
+
+const { id, titol, text, groc = false, peuAlFinal = false } = Astro.props;
+---
+
+<section id={id} class:list={['apartat', { groc }]} aria-labelledby={`${id}-titol`}>
+  <div class:list={['contenidor columnes', { 'peu-al-final': peuAlFinal }]}>
+    <div class="capcalera">
+      <div class="titol">
+        <h2 class="h2" id={`${id}-titol`}>{titol}</h2>
+        {text && <p class:list={['text-gran', { secundari: !groc }]} set:html={text} />}
+      </div>
+      {Astro.slots.has('peu') && <div class="peu"><slot name="peu" /></div>}
+    </div>
+    <div><slot /></div>
+  </div>
+</section>
+
+<style>
+  .apartat {
+    padding-top: var(--space-section);
+  }
+
+  .groc {
+    margin-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    background: var(--action-bg);
+  }
+
+  .columnes {
+    display: grid;
+    grid-template-columns: 420fr 868fr;
+    gap: var(--space-column);
+    align-items: start;
+  }
+
+  .capcalera {
+    display: grid;
+    gap: var(--space-card);
+  }
+
+  .titol {
+    display: grid;
+    gap: var(--space-column);
+  }
+
+  @media (max-width: 760px) {
+    .columnes {
+      grid-template-columns: 1fr;
+    }
+
+    .peu-al-final .capcalera {
+      display: contents;
+    }
+
+    .peu-al-final .peu {
+      order: 1;
+    }
+  }
+</style>
