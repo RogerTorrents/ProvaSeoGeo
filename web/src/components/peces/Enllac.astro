@@ -1,12 +1,13 @@
 ---
 interface Props {
-  url: string;
+  url?: string; // Sense adreça, només és visual
 }
 
 const { url } = Astro.props;
+const Etiqueta = url ? 'a' : 'span';
 ---
 
-<a class="enllac etiqueta" href={url}><slot /></a>
+<Etiqueta class="enllac etiqueta" href={url}><slot /></Etiqueta>
 
 <style>
   .enllac {
@@ -16,7 +17,7 @@ const { url } = Astro.props;
     white-space: nowrap;
   }
 
-  .enllac:hover {
+  a.enllac:hover {
     border-bottom-color: transparent;
   }
 </style>

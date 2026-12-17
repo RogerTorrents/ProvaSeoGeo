@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import ApartatMosaic from '@/components/estructura/ApartatMosaic.astro';
+import Enllac from '@/components/peces/Enllac.astro';
 
 interface Props {
   client: string;
@@ -29,8 +30,11 @@ const { client, titular, xifres, foto, alt } = Astro.props;
     />
     <div class="fitxa">
       <div class="text">
-        <p class="secundari">{client}</p>
-        <h3 class="titular h4" set:html={titular} />
+        <div>
+          <p class="secundari">{client}</p>
+          <h3 class="titular h4" set:html={titular} />
+        </div>
+        <Enllac>Llegeix el cas</Enllac>
       </div>
       <dl class="xifres">
         {
@@ -67,6 +71,10 @@ const { client, titular, xifres, foto, alt } = Astro.props;
   }
 
   .text {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-inner) var(--space-head);
     padding: var(--space-card);
   }
 
@@ -94,6 +102,12 @@ const { client, titular, xifres, foto, alt } = Astro.props;
 
   dt {
     color: var(--text-inverse-secondary);
+  }
+
+  @media (max-width: 1100px) {
+    .text {
+      flex-direction: column;
+    }
   }
 
   @media (max-width: 760px) {
