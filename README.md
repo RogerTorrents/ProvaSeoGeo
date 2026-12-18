@@ -1,6 +1,8 @@
 # VILAX, landing de SEO i GEO
 
-Landing del servei de SEO i GEO de VILAX, feta amb [Astro](https://astro.build). Els components es poden reutilitzar per crear les pàgines d'altres serveis.
+Landing del servei de SEO i GEO de VILAX
+
+**Versió publicada:** [https://la-teva-adreça.vercel.app](https://prova-seo-geo.vercel.app/serveis/seo-geo/)
 
 ## Executar el projecte en local
 
